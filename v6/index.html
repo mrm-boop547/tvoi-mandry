@@ -65,9 +65,9 @@ a{color:#111111}a:hover{color:#555555}
 a{color:#111111}
 input::placeholder{color:#A3A3A3}
 @keyframes lsl{0%{opacity:0;transform:scale(1.07)}4%{opacity:1}16.67%{opacity:1}20.67%{opacity:0;transform:scale(1)}100%{opacity:0}}
-@keyframes lcap{0%{opacity:0;transform:translateY(8px)}4%{opacity:1;transform:none}15.67%{opacity:1}18.67%{opacity:0}100%{opacity:0}}
+@keyframes lcap{0%{opacity:0;transform:translateY(calc(-50% + 8px))}4%{opacity:1;transform:translateY(-50%)}15.67%{opacity:1}18.67%{opacity:0}100%{opacity:0}}
 .lsl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:lsl 15.6s linear infinite both}
-.lcap{position:absolute;left:0;right:0;bottom:0;opacity:0;animation:lcap 15.6s ease infinite both;font-weight:500;font-size:42px;line-height:1;letter-spacing:-1.8px;color:#FFFFFF;white-space:nowrap;text-shadow:0 2px 18px rgba(0,0,0,0.25)}
+.lcap{position:absolute;left:16px;right:16px;top:calc(64px + (100% - 64px - 157px) / 2);transform:translateY(-50%);text-align:center;opacity:0;animation:lcap 15.6s ease infinite both;font-weight:600;font-size:38px;line-height:1.05;letter-spacing:1px;text-transform:uppercase;color:#FFFFFF;text-shadow:0 2px 18px rgba(0,0,0,0.35)}
 @media (prefers-reduced-motion: reduce){.lsl,.lcap{animation:none}.lsl.first,.lcap.first{opacity:1}}
 </style>
 <style>body{margin:0;font-family:"Inter Tight",system-ui,sans-serif}img{max-width:100%}</style>
@@ -96,16 +96,15 @@ input::placeholder{color:#A3A3A3}
 <span style="font-weight: 600; font-size: 19px; letter-spacing: -0.6px; color: #FFFFFF">tvoi<span style="color: {{acc}}">.</span>mandry</span>
 <a href="MenuV3.dc.html" aria-label="Меню" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg></a>
 </header>
-<div style="position: absolute; left: 16px; right: 16px; bottom: 20px; display: flex; flex-direction: column; color: #FFFFFF">
-<div style="position: relative; height: 44px">
 <span class="lcap first" aria-hidden="true" style="animation-delay: 0.0s">Драгобрат</span>
 <span class="lcap" aria-hidden="true" style="animation-delay: 2.6s">Шпиці</span>
 <span class="lcap" aria-hidden="true" style="animation-delay: 5.2s">Бакота</span>
 <span class="lcap" aria-hidden="true" style="animation-delay: 7.8s">Івана Купала</span>
 <span class="lcap" aria-hidden="true" style="animation-delay: 10.4s">Піп Іван</span>
 <span class="lcap" aria-hidden="true" style="animation-delay: 13.0s">Ротило</span>
-</div>
-<div style="margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.3)">
+<div style="position: absolute; left: 16px; right: 16px; bottom: 20px; display: flex; flex-direction: column; color: #FFFFFF">
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.3); text-align: center">
 <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 24px; letter-spacing: -0.6px; color: #f2491d">85+</span><span style="font-size: 13px; color: rgba(255,255,255,0.75)">мандрівок</span></span>
 <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 24px; letter-spacing: -0.6px">1000+</span><span style="font-size: 13px; color: rgba(255,255,255,0.75)">мандрівників</span></span>
 <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 24px; letter-spacing: -0.6px">4 роки</span><span style="font-size: 13px; color: rgba(255,255,255,0.75)">в мандрах</span></span>
@@ -120,29 +119,10 @@ input::placeholder{color:#A3A3A3}
 
 </sc-if>
 
-<section id="tours" style="padding: 48px 0 0; display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0 16px; font-weight: 500; font-size: 34px; line-height: 1.05; letter-spacing: -1.4px; color: #111111">Обери <span style="color: #8A8A8A">свою мандрівку</span></h2>
-<div style="position: relative">
-<div class="mrow" ref="{{setChips}}" role="tablist" aria-label="Фільтр мандрівок" style="display: flex; gap: 6px; overflow-x: auto; padding: 0 56px 0 12px">
-<sc-for list="{{filters}}" as="f" hint-placeholder-count="5"><button role="tab" aria-selected="{{f.on}}" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button></sc-for>
-</div>
-<div aria-hidden="true" style="position: absolute; top: 0; right: 0; width: 64px; height: 44px; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, #FFFFFF 70%); pointer-events: none"></div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 10px; padding: 0 12px">
-<sc-for list="{{tours}}" as="t" hint-placeholder-count="4"><a href="{{t.href}}" data-tour="{{t.id}}" data-d="{{t.di}}" style="text-decoration: none; color: #111111; display: flex; flex-direction: column; gap: 10px; min-width: 0"><div style="position: relative; height: 220px; border-radius: 14px; overflow: hidden; background: #E9E9E9">
-<sc-if value="{{t.is_gen}}" hint-placeholder-val="{{false}}"><img src="img/tours/ph.jpg" alt="{{t.name}}" style="display: block; width: 100%; height: 100%; object-fit: cover"></sc-if><sc-if value="{{t.is_kup}}" hint-placeholder-val="{{false}}"><img src="img/fa7c6e21a710a87534cfe3b8b1c95703.jpg" alt="Івана Купала" style="display: block; width: 100%; height: 100%; object-fit: cover"></sc-if><sc-if value="{{t.is_shp}}" hint-placeholder-val="{{false}}"><img src="img/crop_e8992a52_4c8235.jpg" alt="Шпиці та Червона Рута" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 68.9336% 75.9011%; "></sc-if><sc-if value="{{t.is_rot}}" hint-placeholder-val="{{false}}"><img src="img/6ace0c60fc1ff65e799998fabaed3463.jpg" alt="Ротило та Комори Довбуша" style="display: block; width: 100%; height: 100%; object-fit: cover"></sc-if><sc-if value="{{t.is_sec}}" hint-placeholder-val="{{false}}"><img src="img/0e37070598a5a2093770abeac4f5a8ce.jpg" alt="Секретна подорож" style="display: block; width: 100%; height: 100%; object-fit: cover"></sc-if><sc-if value="{{t.is_dra}}" hint-placeholder-val="{{false}}"><img src="img/9832bcc0cbb15d22bef3f95f94a2c4c7.jpg" alt="Драгобрат" style="display: block; width: 100%; height: 100%; object-fit: cover"></sc-if><sc-if value="{{t.is_bak}}" hint-placeholder-val="{{false}}"><img src="img/bb85142f4c469e600cd4a53a37804f07.jpg" alt="Бакота" style="display: block; width: 100%; height: 100%; object-fit: cover"></sc-if><sc-if value="{{t.is_pip}}" hint-placeholder-val="{{false}}"><img src="img/efb98218d63a5047618b5502e6704c31.jpg" alt="Піп Іван" style="display: block; width: 100%; height: 100%; object-fit: cover"></sc-if>
-<sc-if value="{{t.few}}" hint-placeholder-val="{{false}}"><span style="position: absolute; top: 8px; left: 8px; font-size: 11px; font-weight: 600; padding: 5px 8px; border-radius: 7px; background: #FFFFFF; color: {{acc}}">{{t.seats}}</span></sc-if>
-</div><span style="display: flex; flex-direction: column; gap: 3px; padding: 0 2px; min-width: 0"><span style="font-weight: 600; font-size: 16px; line-height: 1.2; letter-spacing: -0.3px">{{t.name}}</span><span style="font-size: 13px; color: #6B6B6B">{{t.dates}}</span><span style="font-size: 14px; font-weight: 600">{{t.price}}</span></span></a></sc-for>
-</div>
-<sc-if value="{{noTours}}" hint-placeholder-val="{{false}}"><p style="margin: 0 16px; font-size: 16px; line-height: 1.45; color: #555555">У цьому сезоні мандрівок поки немає. Глянь «Усі» або напиши нам у Direct.</p></sc-if>
-<div style="margin: 4px 12px 0; display: flex; gap: 8px">
-<sc-if value="{{hasMore}}" hint-placeholder-val="{{true}}"><button onClick="{{showMore}}" style="flex: 1; height: 52px; border-radius: 26px; border: none; background: #F4F4F4; color: #111111; font-family: 'Inter Tight', sans-serif; font-size: 15px; font-weight: 600; cursor: pointer">{{moreLabel}}</button></sc-if>
-<a href="CalendarV4.dc.html" style="flex: 1; height: 52px; border-radius: 26px; background: #F4F4F4; color: #111111; text-decoration: none; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg>Календар</a>
-</div>
-</section>
+
 
 <section id="tours-b" style="padding: 72px 0 0; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
-<span style="margin: 0 16px; align-self: flex-start; font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #8A8A8A; border: 1px dashed #C8C8C8; border-radius: 6px; padding: 4px 8px">Варіант Б · карусель</span>
+
 <div style="margin: 0 16px; display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-weight: 500; font-size: 34px; line-height: 1.05; letter-spacing: -1.4px; color: #111111">Обери <span style="color: #8A8A8A">свою мандрівку</span></h2><span style="font-size: 14px; color: #8A8A8A">{{toursCount}} · гортай картки →</span></div>
 <div class="mrow" role="tablist" aria-label="Фільтр мандрівок" style="display: flex; gap: 6px; overflow-x: auto; padding: 0 16px">
 <sc-for list="{{filters}}" as="f" hint-placeholder-count="5"><button role="tab" aria-selected="{{f.on}}" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button></sc-for>
@@ -1918,11 +1898,11 @@ function motion(first, before){
 
 // ---- головна: замість статичного фото легке зациклене відео з локаціями ----
 // файл лежить поза папкою сайту (media/ у корені репозиторію), тож його можна замінити через GitHub без збірки
-var HERO_VIDEO = '../media/hero-main';
+var HERO_VIDEO = '../media/hero-v6';
 function heroVideo(){
-  return;
+  if (current !== 'MainV4') return;
   var hero = app.firstElementChild && app.firstElementChild.querySelector(':scope > section');
-  var img = hero && hero.querySelector(':scope > img');
+  var imgs = hero ? hero.querySelectorAll(':scope > img') : []; var img = imgs[imgs.length - 1];
   if (!img || hero.querySelector('video')) return;
   if (!RM) img.animate && img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: 'ease' });
   var c = navigator.connection;
@@ -1933,6 +1913,10 @@ function heroVideo(){
   v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease';
   [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(function(t){ var so = document.createElement('source'); so.src = HERO_VIDEO + '.' + t[0]; so.type = t[1]; v.appendChild(so); });
   v.addEventListener('playing', function(){ v.style.opacity = '1'; }, { once: true });
+  var caps = hero.querySelectorAll('.lcap'), lastT = 0;
+  function syncCaps(){ Array.prototype.forEach.call(caps, function(c, i){ c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; c.style.animationDelay = (i * 2.6 - v.currentTime) + 's'; }); }
+  v.addEventListener('playing', syncCaps);
+  v.addEventListener('timeupdate', function(){ if (v.currentTime < lastT) syncCaps(); lastT = v.currentTime; });
   v.addEventListener('error', function(){ v.remove(); }, true);
   img.insertAdjacentElement('afterend', v);
   var p = v.play(); if (p && p.catch) p.catch(function(){});
@@ -2203,7 +2187,7 @@ function mount(name, params, key){
     refs.forEach(function(r){ r[0](r[1]); });
     Array.prototype.forEach.call(app.querySelectorAll('.mrow, [style*="overflow-x: auto"]'), function(e, i){ if (keep[i] != null) e.scrollLeft = keep[i]; });
     motion(first, before);
-    if (first) heroVideo();
+    heroVideo();
     if (!first) dayOpenAnim(wasOpen);
     syncSheet();
     setupReviews();
